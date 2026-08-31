@@ -1,0 +1,39 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies (if using npm in future)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build files (if using build tools in future)
+dist/
+build/
+.env
+.env.local
+
+# IDE
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Testing
+.nyc_output/
+coverage/
+
+# Misc
+*.zip
+*.rar
+.cache/

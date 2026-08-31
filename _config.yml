@@ -1,0 +1,35 @@
+# GitHub Pages Configuration
+
+# Site settings
+title: Zaharaddin M. Hadi - Portfolio
+description: Personal portfolio showcasing geography, technology, and digital services expertise
+url: https://zaharaddinmhadi-ship-it.github.io
+baseurl: /portfolio
+
+# Build settings
+theme: jekyll-theme-minimal
+remote_theme: pages-themes/minimal@v0.2.0
+
+# Plugins
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+# Markdown
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Exclude from build
+exclude:
+  - .gitignore
+  - README.md
+  - CHANGELOG.md
+  - DEPLOYMENT.md
+  - node_modules/
+  - .git/
+  - .github/
+
+# GitHub metadata
+repository: zaharaddinmhadi-ship-it/portfolio
