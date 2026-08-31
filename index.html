@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaharaddin M. Hadi | Portfolio</title>
+    <meta name="description" content="Personal portfolio of Zaharaddin M. Hadi - Geography Student, Computer Operator, and Digital Services Enthusiast.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f4c75;       /* Deep Tech Blue */
+            --secondary: #2e8b57;     /* Geography Emerald Green */
+            --accent: #3282b8;        /* Lighter Blue */
+            --bg-light: #f8f9fa;
+            --text-dark: #1b262c;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --success: #28a745;
+            --error: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 6rem 5% 4rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .hero .motto {
+            font-style: italic;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #1f6b3f;
+        }
+
+        /* Sections General */
+        section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .date {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-item ul {
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        .project-header h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-header .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-header a {
+            color: var(--white);
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .project-header a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-body ul {
+            margin-left: 1.2rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        .project-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Goals Section */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .goal-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .goal-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 2rem auto 0;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: var(--secondary);
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-message {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem;
+                box-shadow: var(--shadow);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .project-header .project-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Zaharaddin<span>.</span></a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="toggleMenu()">About</a></li>
+                <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+                <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+                <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Zaharaddin M. Hadi</h1>
+        <p class="tagline">Geography Student | Computer Operator | Digital Services Enthusiast</p>
+        <p class="motto">"Learning, Growing, and Building Solutions for the Future."</p>
+        <div>
+            <a href="#contact" class="btn">Get In Touch</a>
+            <a href="#projects" class="btn btn-outline">View My Work</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>Hello! I'm <strong>Zaharaddin M. Hadi</strong>, a passionate Geography student with a strong interest in technology, digital services, and problem-solving.</p>
+            <br>
+            <p>I am currently pursuing my first degree in <strong>B.Sc. Geography</strong> at Umar Suleiman College of Education, Gashua, affiliated with the University of Maiduguri. I have hands-on experience in computer operations, typing, printing, online registration, and customer digital services.</p>
+            <br>
+            <p>My future goal is to develop professional skills in <strong>Geographic Information Systems (GIS)</strong> and technology, building a career that seamlessly combines geography, digital technology, and innovation.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Computer Operation</span>
+            <span class="skill-tag">Typing & Document Prep</span>
+            <span class="skill-tag">Online Registration</span>
+            <span class="skill-tag">Digital Services</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Customer Assistance</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">GIS (Aspiring)</span>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience">
+        <h2 class="section-title">Experience & Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Computer Operator</h3>
+                <span class="date">Shehu Sule Cafe Center, Damaturu</span>
+                <ul>
+                    <li>Typing and professional document preparation</li>
+                    <li>Printing and passport-related services</li>
+                    <li>Online registration and general computer operations</li>
+                    <li>Providing excellent customer assistance</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>KYC Agent</h3>
+                <span class="date">Telecommunication and Digital Registration Services</span>
+                <ul>
+                    <li>Customer registration and identity verification</li>
+                    <li>Executing KYC-related services accurately</li>
+                    <li>Assisting and supporting customers with digital services</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>B.Sc. Geography</h3>
+                <span class="date">2023 – Present | Umar Suleiman College of Education, Gashua (Affiliated with University of Maiduguri)</span>
+            </div>
+            <div class="timeline-item">
+                <h3>Senior Secondary Education</h3>
+                <span class="date">2021 – 2023</span>
+            </div>
+            <div class="timeline-item">
+                <h3>Junior Secondary Education</h3>
+                <span class="date">2018 – 2020</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>NGM — Nigeria General Market</h3>
+                    <p>Multi-vendor E-commerce Marketplace</p>
+                    <div class="project-links">
+                        <a href="https://github.com/zaharaddinmhadi-ship-it" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>An ambitious digital project designed to connect buyers and sellers across Nigeria. The vision is to build a modern Nigerian online marketplace where sellers can create stores, list products, and reach customers, while buyers can easily search, compare, and purchase products.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Multi-vendor marketplace & Seller stores</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Product listings & Shopping cart</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Secure payment integration & Order management</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Customer accounts, Seller & Admin dashboards</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Delivery tracking system</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Personal Portfolio</h3>
+                    <p>Modern Responsive Portfolio Website</p>
+                    <div class="project-links">
+                        <a href="https://github.com/zaharaddinmhadi-ship-it/portfolio" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>A modern, responsive portfolio website showcasing skills, experience, and projects. Built with HTML5, CSS3, and vanilla JavaScript for optimal performance.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Fully responsive design</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Mobile navigation menu</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Contact form with validation</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Smooth animations and transitions</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> GitHub Pages ready</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Goals Section -->
+    <section id="goals">
+        <h2 class="section-title">Future Goals</h2>
+        <div class="goals-grid">
+            <div class="goal-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h4>Complete B.Sc. Degree</h4>
+                <p>Successfully graduate with a degree in Geography.</p>
+            </div>
+            <div class="goal-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>Master GIS</h4>
+                <p>Develop professional skills in Geographic Information Systems.</p>
+            </div>
+            <div class="goal-card">
+                <i class="fas fa-code"></i>
+                <h4>Advance Web Dev</h4>
+                <p>Improve knowledge of web development and build useful digital solutions.</p>
+            </div>
+            <div class="goal-card">
+                <i class="fas fa-briefcase"></i>
+                <h4>Professional Growth</h4>
+                <p>Gain professional work experience combining geography and technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">I am always open to opportunities, collaborations, and new connections. Feel free to reach out!</p>
+        
+        <div class="contact-container">
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <a href="mailto:zaharaddinmhadi@gmail.com">zaharaddinmhadi@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone"></i>
+                <h4>Phone</h4>
+                <a href="tel:+2347041585179">07041585179</a>
+            </div>
+            <div class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h4>WhatsApp</h4>
+                <a href="https://wa.me/2347080793260" target="_blank">07080793260</a>
+            </div>
+            <div class="contact-card">
+                <i class="fab fa-github"></i>
+                <h4>GitHub</h4>
+                <a href="https://github.com/zaharaddinmhadi-ship-it" target="_blank">zaharaddinmhadi-ship-it</a>
+            </div>
+            <div class="contact-card">
+                <i class="fab fa-facebook"></i>
+                <h4>Facebook</h4>
+                <a href="https://www.facebook.com/zaharaddin.mhadi" target="_blank">Zaharaddin M. Hadi</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <p>Nigeria</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3 style="text-align: center; margin-bottom: 1.5rem;">Send Me a Message</h3>
+            <div class="form-message" id="formMessage"></div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Zaharaddin M. Hadi. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Learning, Growing, and Building Solutions for the Future.</p>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Form -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('nav');
+            const navLinks = document.getElementById('navLinks');
+            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Contact Form Validation & Submission
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Validation
+            if (!name || !email || !subject || !message) {
+                showMessage('Please fill in all fields.', 'error');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Simulate form submission (in production, this would send to a backend)
+            showMessage('Thank you for your message! I will get back to you soon.', 'success');
+            contactForm.reset();
+
+            // Optional: Log to console for demonstration
+            console.log({
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                timestamp: new Date().toISOString()
+            });
+        });
+
+        function showMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.className = `form-message ${type}`;
+            
+            // Auto-hide success message after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                }, 5000);
+            }
+        }
+
+        // Lazy load images on scroll (for future image optimization)
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
